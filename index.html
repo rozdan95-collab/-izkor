@@ -330,6 +330,27 @@
     </footer>
 
     <script>
+        // --- מנגנון מניעת שינה ושומר מסך (24/7) למסכי LG ---
+        (function() {
+            const keeper = document.createElement('div');
+            keeper.id = 'screen-keeper';
+            keeper.style.position = 'fixed';
+            keeper.style.bottom = '0px';
+            keeper.style.right = '0px';
+            keeper.style.width = '1px';
+            keeper.style.height = '1px';
+            keeper.style.opacity = '0.01';
+            keeper.style.pointerEvents = 'none';
+            keeper.style.zIndex = '999999';
+            document.body.appendChild(keeper);
+
+            let toggle = false;
+            setInterval(() => {
+                toggle = !toggle;
+                keeper.style.transform = toggle ? 'translateX(1px)' : 'translateX(0px)';
+            }, 30000);
+        })();
+
         function getHebrewDayLetter(day) {
             const gimatriya = {
                 1: 'א\'', 2: 'ב\'', 3: 'ג\'', 4: 'ד\'', 5: 'ה\'', 6: 'ו\'', 7: 'ז\'', 8: 'ח\'', 9: 'ט\'', 10: 'י\'',
@@ -959,6 +980,6 @@
         setupChronologicalData();
         renderPage();
         startTimer();
-    </script/>
+    </script>
 <body/>
 <html/>

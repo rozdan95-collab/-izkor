@@ -330,7 +330,7 @@
     </footer>
 
     <script>
-        // --- מנגנון מניעת שינה למסכי LG (24/7) ---
+        // --- מנגנון מניעת שינה מתקדם למסכי LG (כולל Heartbeat 24/7) ---
         (function() {
             const keeper = document.createElement('div');
             keeper.id = 'screen-keeper';
@@ -348,10 +348,12 @@
             setInterval(() => {
                 toggle = !toggle;
                 keeper.style.transform = toggle ? 'translateX(1px)' : 'translateX(0px)';
+                
+                // שליחת איתות רשת פנימי (Heartbeat) למניעת כניסת מסך ה-LG להשעיה
                 try {
                     fetch(window.location.href, { method: 'HEAD', cache: 'no-store' }).catch(() => {});
                 } catch (e) {}
-            }, 15000);
+            }, 15000); // מתבצע כל 15 שניות
         })();
 
         function getHebrewDayLetter(day) {

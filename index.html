@@ -231,18 +231,17 @@
 
         .prayer-title {
             font-family: 'Frank Ruhl Libre', serif;
-            font-size: 3.1vw;
+            font-size: 2.5rem;
             font-weight: 900;
             color: #8b6508;
-            margin-bottom: 2vh;
+            margin-bottom: 20px;
             border-bottom: 3px solid #ecdcb9;
-            padding-bottom: 1vh;
+            padding-bottom: 10px;
             width: 85%;
-            letter-spacing: 0.5px;
         }
 
         .prayer-body {
-            font-size: 1.95vw;
+            font-size: 1.5rem;
             line-height: 1.65;
             color: #1e1711;
             font-weight: 500;
@@ -287,6 +286,21 @@
             50% { transform: scale(0.95) rotate(-1deg); opacity: 0.82; }
             100% { transform: scale(1.02) rotate(1deg); opacity: 0.95; }
         }
+
+        @media (max-width: 768px) {
+            html, body { height: auto; max-height: none; overflow: auto; }
+            header { display: flex; flex-direction: column; gap: 10px; padding: 15px; text-align: center; }
+            .header-right { display: none; }
+            .header-left { align-self: center; align-items: center; }
+            .header-center h1 { font-size: 1.8rem; }
+            .header-center h2 { font-size: 1.1rem; }
+            .cards-grid { grid-template-columns: 1fr; overflow: visible; }
+            main { overflow: visible; padding: 10px; height: auto; }
+            .memorial-card { height: auto; min-height: 180px; }
+            .prayer-container { height: auto; padding: 20px; }
+            .prayer-title { font-size: 1.8rem; }
+            .prayer-body { font-size: 1.1rem; }
+        }
     </style>
 </head>
 <body>
@@ -330,7 +344,7 @@
     </footer>
 
     <script>
-        // --- מנגנון מניעת שינה מתקדם למסכי LG (כולל Heartbeat 24/7) ---
+        // --- מנגנון מניעת שינה מתקדם למסכי LG ---
         (function() {
             const keeper = document.createElement('div');
             keeper.id = 'screen-keeper';
@@ -348,12 +362,10 @@
             setInterval(() => {
                 toggle = !toggle;
                 keeper.style.transform = toggle ? 'translateX(1px)' : 'translateX(0px)';
-                
-                // שליחת איתות רשת פנימי (Heartbeat) למניעת כניסת מסך ה-LG להשעיה
                 try {
                     fetch(window.location.href, { method: 'HEAD', cache: 'no-store' }).catch(() => {});
                 } catch (e) {}
-            }, 15000); // מתבצע כל 15 שניות
+            }, 15000);
         })();
 
         function getHebrewDayLetter(day) {
@@ -448,35 +460,25 @@
         const prayersList = [
             {
                 title: "יִזְכֹּר עַם יִשְׂרָאֵל",
-                body: `יִזְכֹּר עַם יִשְׂרָאֵל אֶת בָּנָיו וּבְנוֹתָיו הַנֶּאֱמָנִים וְהָאַמִּיצִים,<br>
-חַיָּלֵי צְבָא הַהֲגָנָה לְיִשְׂרָאֵל וְכָל לוֹחֲמֵי הַמַּעֲרָכוֹת וְכֹחוֹת הַבִּטָּחוֹן,<br>
-אֲשֶׁר חֵרְפוּ נַפְשָׁם עַל קְדֻשַּׁת הַשֵּׁם, הָעָם וְהָאָרֶץ בְּמִלְחֶמֶת "חַרְבוֹת בַּרְזֶל".<br>
-יִהְיוּ חַלְלֵי מַעַרְכוֹת יִשְׂרָאֵל עֲטוּרֵי הַנִּצָּחוֹן חֲתוּמִים בְּלֵב יִשְׂרָאֵל לְדוֹר דּוֹר.`
+                body: `יִזְכֹּר עַם יִשְׂרָאֵל אֶת בָּנָיו וּבְנוֹתָיו הַנֶּאֱמָנִים וְהָאַמִּיצִים,<br>חַיָּלֵי צְבָא הַהֲגָנָה לְיִשְׂרָאֵל וְכָל לוֹחֲמֵי הַמַּעֲרָכוֹת וְכֹחוֹת הַבִּטָּחוֹן,<br>אֲשֶׁר חֵרְפוּ נַפְשָׁם עַל קְדֻשַּׁת הַשֵּׁם, הָעָם וְהָאָרֶץ בְּמִלְחֶמֶת "חַרְבוֹת בַּרְזֶל".<br>יִהְיוּ חַלְלֵי מַעַרְכוֹת יִשְׂרָאֵל עֲטוּרֵי הַנִּצָּחוֹן חֲתוּמִים בְּלֵב יִשְׂרָאֵל לְדוֹר דּוֹר.`
             },
             {
                 title: "שִׁיר לַמַּעֲלוֹת (תְּהִלִּים קכ\"א)",
-                body: `שִׁיר לַמַּעֲלוֹת, אֶשָּׂא עֵינַי אֶל הֶהָרִים מֵאַיִן יָבֹא עֶזְרִי.<br>
-עֶזְרִי מֵעִם ה' עֹשֵׂה שָׁמַיִם וָאָרֶץ.<br>
-אַל יִתֵּן לַמּוֹט רַגְלֶךָ אַל יָנוּם שֹׁמְרֶךָ. הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל.<br>
-ה' שֹׁמְרֶךָ ה' צִלְּךָ עַל יַד יְמִינֶךָ. יוֹמָם הַשֶּׁמֶשׁ לֹא יַכֶּכָּה וְיָרֵחַ בַּלָּיְלָה.<br>
-ה' יִשְׁמָרְךָ מִכָּל רָע יִשְׁמֹר אֶת נַפְשֶׁךָ. ה' יִשְׁמָר צֵאתְךָ וּבוֹאֲךָ מֵעַתָּה וְעַד עוֹלָם.`
+                body: `שִׁיר לַמַּעֲלוֹת, אֶשָּׂא עֵינַי אֶל הֶהָרִים מֵאַיִן יָבֹא עֶזְרִי.<br>עֶזְרִי מֵעִם ה' עֹשֵׂה שָׁמַיִם וָאָרֶץ.<br>אַל יִתֵּן לַמּוֹט רַגְלֶךָ אַל יָנוּם שֹׁמְרֶךָ. הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל.<br>ה' שֹׁמְרֶךָ ה' צִלְּךָ עַל יַד יְמִינֶךָ. יוֹמָם הַשֶּׁמֶשׁ לֹא יַכֶּכָּה וְיָרֵחַ בַּלָּיְלָה.<br>ה' יִשְׁמָרְךָ מִכָּל רָע יִשְׁמֹר אֶת נַפְשֶׁךָ. ה' יִשְׁמָר צֵאתְךָ וּבוֹאֲךָ מֵעַתָּה וְעַד עוֹלָם.`
             },
             {
                 title: "אֵל מָלֵא רַחֲמִים",
-                body: `אֵל מָלֵא רַחֲמִים שׁוֹכֵן בַּמְּרוֹמִים, הַמְצֵא מְנוּחָה נְכוֹנָה עַל כַּנְפֵי הַשְּׁכִינָה,<br>
-בְּמַעֲלוֹת קְדוֹשִׁים וּטְהוֹרִים, כְּזֹהַר הָרָקִיעַ מַזְהִירִים,<br>
-לְנִשְׁמוֹת קְדוֹשֵׁי וְגִבּוֹרֵי יִשְׂרָאֵל אֲשֶׁר נָפְלוּ בְּמִלְחֶמֶת חַרְבוֹת בַּרְזֶל.<br>
-בְּגַן עֵדֶן תְּהֵא מְנוּחָתָם. לָכֵן בַּעַל הָרַחֲמִים יַסְתִּירֵם בְּסֵתֶר כְּנָפָיו לְעוֹלָמִים,<br>
-וְיִצְרֹר בִּצְרוֹר הַחַיִּים אֶת נִשְׁמָתָם, ה' הוּא נַחֲלָתָם, וְיָנוּחוּ בְשָׁלוֹם עַל מִשְׁכְּבוֹתָם, וְנֹאמַר אָמֵן.`
+                body: `אֵל מָלֵא רַחֲמִים שׁוֹכֵן בַּמְּרוֹמִים, הַמְצֵא מְנוּחָה נְכוֹנָה עַל כַּנְפֵי הַשְּׁכִינָה,<br>בְּמַעֲלוֹת קְדוֹשִׁים וּטְהוֹרִים, כְּזֹהַר הָרָקִיעַ מַזְהִירִים,<br>לְנִשְׁמוֹת קְדוֹשֵׁי וְגִבּוֹרֵי יִשְׂרָאֵל אֲשֶׁר נָפְלוּ בְּמִלְחֶמֶת חַרְבוֹת בַּרְזֶל.<br>בְּגַן עֵדֶן תְּהֵא מְנוּחָתָם. לָכֵן בַּעַל הָרַחֲמִים יַסְתִּירֵם בְּסֵתֶר כְּנָפָיו לְעוֹלָמִים,<br>וְיִצְרֹר בִּצְרוֹר הַחַיִּים אֶת נִשְׁמָתָם, ה' הוּא נַחֲלָתָם, וְיָנוּחוּ בְשָׁלוֹם עַל מִשְׁכְּבוֹתָם, וְנֹאמַר אָמֵן.`
             }
         ];
 
         let itemsPerPage = 6;
         let slideIntervalTime = 10000;
         let currentPage = 0;
-        let prayerIndex = 0;
         let displayData = [];
         let autoSlideTimer = null;
+        let isPrayerStep = false;
+        let currentPrayerIndex = 0;
 
         function getParentsText(item) {
             const prefix = femaleNames.has(item.n) ? "בת " : "בן ";
@@ -492,10 +494,11 @@
 
             setTimeout(() => {
                 container.innerHTML = '';
+                container.classList.remove('single-card', 'prayer-mode');
 
-                if (displayData.length === 0) {
+                if (isPrayerStep) {
                     container.classList.add('prayer-mode');
-                    const prayer = prayersList[prayerIndex];
+                    const prayer = prayersList[currentPrayerIndex];
                     container.innerHTML = `
                         <div class="prayer-container">
                             <div class="prayer-title">${prayer.title}</div>
@@ -503,9 +506,12 @@
                         </div>
                     `;
                 } else {
-                    container.classList.remove('prayer-mode');
                     const start = currentPage * itemsPerPage;
                     const pageItems = displayData.slice(start, start + itemsPerPage);
+
+                    if (pageItems.length <= 2) {
+                        container.classList.add('single-card');
+                    }
 
                     pageItems.forEach(item => {
                         const card = document.createElement('article');
@@ -537,13 +543,28 @@
         function startTimer() {
             if (autoSlideTimer) clearInterval(autoSlideTimer);
             autoSlideTimer = setInterval(() => {
-                if (displayData.length === 0) {
-                    prayerIndex = (prayerIndex + 1) % prayersList.length;
-                    renderPage();
+                const totalPages = Math.ceil(displayData.length / itemsPerPage);
+                
+                if (!isPrayerStep) {
+                    // עוברים בין עמודי הנופלים
+                    if (currentPage < totalPages - 1) {
+                        currentPage++;
+                        renderPage();
+                    } else {
+                        // הגענו לעמוד האחרון של הנופלים - במחזור הבא נעבור לתפילה
+                        isPrayerStep = true;
+                        currentPrayerIndex = 0;
+                        renderPage();
+                    }
                 } else {
-                    const totalPages = Math.ceil(displayData.length / itemsPerPage);
-                    if (totalPages > 1) {
-                        currentPage = (currentPage + 1) % totalPages;
+                    // עוברים בין מסכי התפילה
+                    if (currentPrayerIndex < prayersList.length - 1) {
+                        currentPrayerIndex++;
+                        renderPage();
+                    } else {
+                        // סיימנו את כל התפילות - חוזרים לתחילת רשימת הנופלים
+                        isPrayerStep = false;
+                        currentPage = 0;
                         renderPage();
                     }
                 }
@@ -964,20 +985,8 @@
                 return upcomingHebrewDays.includes(normItem);
             });
 
-            const container = document.getElementById('cards-container');
-            container.classList.remove('single-card');
-
-            if (filtered.length > 0) {
-                displayData = filtered;
-                if (filtered.length <= 2) {
-                    container.classList.add('single-card');
-                }
-                itemsPerPage = 6;
-                slideIntervalTime = 10000;
-            } else {
-                displayData = [];
-                slideIntervalTime = 25000;
-            }
+            // רשת בטחון: אם נמצאו חללים נציג אותם, ואם לא - נציג את כלל הרשימה
+            displayData = filtered.length > 0 ? filtered : rawData;
         }
 
         updateLiveClockAndDate();

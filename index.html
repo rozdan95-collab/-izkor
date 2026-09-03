@@ -8,6 +8,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;800;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        /* טעינת פונט גוטמן סתם (Gutman Stam) */
+        @font-face {
+            font-family: 'Gutman Stam';
+            src: local('Gutman Stam'), local('GutmanStam-Regular'), url('fonts/GutmanStam.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         html, body {
@@ -45,30 +53,33 @@
         }
         .flag-icon {
             box-shadow: 0 3px 8px rgba(0,0,0,0.6);
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         .header-center {
             text-align: center;
         }
 
+        /* הגדלת הכותרת הראשית של שם בית הכנסת */
         .header-center h1 {
             font-family: 'Frank Ruhl Libre', serif;
-            font-size: 2.7rem;
+            font-size: 3.4rem;
             font-weight: 900;
-            letter-spacing: 1.2px;
-            margin-bottom: 2px;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
             color: #fff2a3;
             background: linear-gradient(180deg, #ffffff 0%, #ffe566 45%, #e6a100 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0px 0px 14px rgba(255, 215, 0, 0.65)) drop-shadow(0px 3px 6px rgba(0,0,0,0.9));
         }
+
+        /* הגדלת כותרת חרבות ברזל */
         .header-center h2 {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             color: #fce8cc;
-            font-weight: 500;
-            letter-spacing: 0.8px;
+            font-weight: 600;
+            letter-spacing: 1px;
             text-shadow: 0 2px 5px rgba(0,0,0,0.8);
         }
 
@@ -128,14 +139,6 @@
             height: 230px;
         }
 
-        .cards-grid.prayer-mode {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            max-width: 100%;
-            height: 100%;
-        }
-
         .cards-grid.fade-out { opacity: 0; }
 
         .memorial-card {
@@ -162,9 +165,10 @@
             margin-bottom: 6px;
         }
 
+        /* עיצוב שם החלל בפונט גוטמן סתם מוגדל ומכובד */
         .card-header {
-            font-family: 'Frank Ruhl Libre', serif;
-            font-size: 1.65rem;
+            font-family: 'Gutman Stam', 'Frank Ruhl Libre', serif;
+            font-size: 2.1rem;
             font-weight: 800;
             color: #1a1410;
             line-height: 1.2;
@@ -213,41 +217,6 @@
             line-height: 1.3;
         }
 
-        .prayer-container {
-            background: rgba(255, 255, 255, 0.96);
-            border: 3px solid #d4af37;
-            border-radius: 16px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-            width: 94vw;
-            height: 76vh;
-            padding: 25px 45px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto;
-        }
-
-        .prayer-title {
-            font-family: 'Frank Ruhl Libre', serif;
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #8b6508;
-            margin-bottom: 20px;
-            border-bottom: 3px solid #ecdcb9;
-            padding-bottom: 10px;
-            width: 85%;
-        }
-
-        .prayer-body {
-            font-size: 1.5rem;
-            line-height: 1.65;
-            color: #1e1711;
-            font-weight: 500;
-            max-width: 92%;
-        }
-
         footer {
             background: #120e08;
             border-top: 3px solid #ffd700;
@@ -287,19 +256,18 @@
             100% { transform: scale(1.02) rotate(1deg); opacity: 0.95; }
         }
 
+        /* התאמה למסכים ניידים */
         @media (max-width: 768px) {
             html, body { height: auto; max-height: none; overflow: auto; }
             header { display: flex; flex-direction: column; gap: 10px; padding: 15px; text-align: center; }
             .header-right { display: none; }
             .header-left { align-self: center; align-items: center; }
-            .header-center h1 { font-size: 1.8rem; }
-            .header-center h2 { font-size: 1.1rem; }
+            .header-center h1 { font-size: 2.1rem; }
+            .header-center h2 { font-size: 1.2rem; }
             .cards-grid { grid-template-columns: 1fr; overflow: visible; }
             main { overflow: visible; padding: 10px; height: auto; }
             .memorial-card { height: auto; min-height: 180px; }
-            .prayer-container { height: auto; padding: 20px; }
-            .prayer-title { font-size: 1.8rem; }
-            .prayer-body { font-size: 1.1rem; }
+            .card-header { font-size: 1.7rem; }
         }
     </style>
 </head>
@@ -307,6 +275,7 @@
 
     <header>
         <div class="header-right">
+            <!-- דגל ישראל -->
             <svg class="flag-icon" width="54" height="38" viewBox="0 0 640 448">
                 <rect width="640" height="448" fill="#ffffff"/>
                 <rect y="48" width="640" height="64" fill="#0038b8"/>
@@ -457,28 +426,11 @@
             "מאי אנגל", "שי אשכנזי", "שירה אנגל", "עמית עסיס", "רוני שרייבר", "הדס ברנץ"
         ]);
 
-        const prayersList = [
-            {
-                title: "יִזְכֹּר עַם יִשְׂרָאֵל",
-                body: `יִזְכֹּר עַם יִשְׂרָאֵל אֶת בָּנָיו וּבְנוֹתָיו הַנֶּאֱמָנִים וְהָאַמִּיצִים,<br>חַיָּלֵי צְבָא הַהֲגָנָה לְיִשְׂרָאֵל וְכָל לוֹחֲמֵי הַמַּעֲרָכוֹת וְכֹחוֹת הַבִּטָּחוֹן,<br>אֲשֶׁר חֵרְפוּ נַפְשָׁם עַל קְדֻשַּׁת הַשֵּׁם, הָעָם וְהָאָרֶץ בְּמִלְחֶמֶת "חַרְבוֹת בַּרְזֶל".<br>יִהְיוּ חַלְלֵי מַעַרְכוֹת יִשְׂרָאֵל עֲטוּרֵי הַנִּצָּחוֹן חֲתוּמִים בְּלֵב יִשְׂרָאֵל לְדוֹר דּוֹר.`
-            },
-            {
-                title: "שִׁיר לַמַּעֲלוֹת (תְּהִלִּים קכ\"א)",
-                body: `שִׁיר לַמַּעֲלוֹת, אֶשָּׂא עֵינַי אֶל הֶהָרִים מֵאַיִן יָבֹא עֶזְרִי.<br>עֶזְרִי מֵעִם ה' עֹשֵׂה שָׁמַיִם וָאָרֶץ.<br>אַל יִתֵּן לַמּוֹט רַגְלֶךָ אַל יָנוּם שֹׁמְרֶךָ. הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל.<br>ה' שֹׁמְרֶךָ ה' צִלְּךָ עַל יַד יְמִינֶךָ. יוֹמָם הַשֶּׁמֶשׁ לֹא יַכֶּכָּה וְיָרֵחַ בַּלָּיְלָה.<br>ה' יִשְׁמָרְךָ מִכָּל רָע יִשְׁמֹר אֶת נַפְשֶׁךָ. ה' יִשְׁמָר צֵאתְךָ וּבוֹאֲךָ מֵעַתָּה וְעַד עוֹלָם.`
-            },
-            {
-                title: "אֵל מָלֵא רַחֲמִים",
-                body: `אֵל מָלֵא רַחֲמִים שׁוֹכֵן בַּמְּרוֹמִים, הַמְצֵא מְנוּחָה נְכוֹנָה עַל כַּנְפֵי הַשְּׁכִינָה,<br>בְּמַעֲלוֹת קְדוֹשִׁים וּטְהוֹרִים, כְּזֹהַר הָרָקִיעַ מַזְהִירִים,<br>לְנִשְׁמוֹת קְדוֹשֵׁי וְגִבּוֹרֵי יִשְׂרָאֵל אֲשֶׁר נָפְלוּ בְּמִלְחֶמֶת חַרְבוֹת בַּרְזֶל.<br>בְּגַן עֵדֶן תְּהֵא מְנוּחָתָם. לָכֵן בַּעַל הָרַחֲמִים יַסְתִּירֵם בְּסֵתֶר כְּנָפָיו לְעוֹלָמִים,<br>וְיִצְרֹר בִּצְרוֹר הַחַיִּים אֶת נִשְׁמָתָם, ה' הוּא נַחֲלָתָם, וְיָנוּחוּ בְשָׁלוֹם עַל מִשְׁכְּבוֹתָם, וְנֹאמַר אָמֵן.`
-            }
-        ];
-
         let itemsPerPage = 6;
         let slideIntervalTime = 10000;
         let currentPage = 0;
         let displayData = [];
         let autoSlideTimer = null;
-        let isPrayerStep = false;
-        let currentPrayerIndex = 0;
 
         function getParentsText(item) {
             const prefix = femaleNames.has(item.n) ? "בת " : "בן ";
@@ -494,48 +446,36 @@
 
             setTimeout(() => {
                 container.innerHTML = '';
-                container.classList.remove('single-card', 'prayer-mode');
+                container.classList.remove('single-card');
+                const start = currentPage * itemsPerPage;
+                const pageItems = displayData.slice(start, start + itemsPerPage);
 
-                if (isPrayerStep) {
-                    container.classList.add('prayer-mode');
-                    const prayer = prayersList[currentPrayerIndex];
-                    container.innerHTML = `
-                        <div class="prayer-container">
-                            <div class="prayer-title">${prayer.title}</div>
-                            <div class="prayer-body">${prayer.body}</div>
+                if (pageItems.length <= 2) {
+                    container.classList.add('single-card');
+                }
+
+                pageItems.forEach(item => {
+                    const card = document.createElement('article');
+                    card.className = 'memorial-card';
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="card-top-row">
+                                <h3 class="card-header">${item.n}</h3>
+                                <div class="card-candle" title="נר נשמה">
+                                    <div class="card-flame" aria-hidden="true"></div>
+                                    <div class="card-candle-base"></div>
+                                </div>
+                            </div>
+                            <div class="parents-info">${getParentsText(item)}</div>
+                        </div>
+                        <div class="dates-info">
+                            יום הזיכרון העברי: ${item.h}<br>
+                            תאריך נפילה: ${item.g}
                         </div>
                     `;
-                } else {
-                    const start = currentPage * itemsPerPage;
-                    const pageItems = displayData.slice(start, start + itemsPerPage);
-
-                    if (pageItems.length <= 2) {
-                        container.classList.add('single-card');
-                    }
-
-                    pageItems.forEach(item => {
-                        const card = document.createElement('article');
-                        card.className = 'memorial-card';
-
-                        card.innerHTML = `
-                            <div>
-                                <div class="card-top-row">
-                                    <h3 class="card-header">${item.n}</h3>
-                                    <div class="card-candle" title="נר נשמה">
-                                        <div class="card-flame" aria-hidden="true"></div>
-                                        <div class="card-candle-base"></div>
-                                    </div>
-                                </div>
-                                <div class="parents-info">${getParentsText(item)}</div>
-                            </div>
-                            <div class="dates-info">
-                                יום הזיכרון העברי: ${item.h}<br>
-                                תאריך נפילה: ${item.g}
-                            </div>
-                        `;
-                        container.appendChild(card);
-                    });
-                }
+                    container.appendChild(card);
+                });
                 container.classList.remove('fade-out');
             }, 250);
         }
@@ -544,29 +484,9 @@
             if (autoSlideTimer) clearInterval(autoSlideTimer);
             autoSlideTimer = setInterval(() => {
                 const totalPages = Math.ceil(displayData.length / itemsPerPage);
-                
-                if (!isPrayerStep) {
-                    // עוברים בין עמודי הנופלים
-                    if (currentPage < totalPages - 1) {
-                        currentPage++;
-                        renderPage();
-                    } else {
-                        // הגענו לעמוד האחרון של הנופלים - במחזור הבא נעבור לתפילה
-                        isPrayerStep = true;
-                        currentPrayerIndex = 0;
-                        renderPage();
-                    }
-                } else {
-                    // עוברים בין מסכי התפילה
-                    if (currentPrayerIndex < prayersList.length - 1) {
-                        currentPrayerIndex++;
-                        renderPage();
-                    } else {
-                        // סיימנו את כל התפילות - חוזרים לתחילת רשימת הנופלים
-                        isPrayerStep = false;
-                        currentPage = 0;
-                        renderPage();
-                    }
+                if (totalPages > 1) {
+                    currentPage = (currentPage + 1) % totalPages;
+                    renderPage();
                 }
             }, slideIntervalTime);
         }
@@ -985,8 +905,11 @@
                 return upcomingHebrewDays.includes(normItem);
             });
 
-            // רשת בטחון: אם נמצאו חללים נציג אותם, ואם לא - נציג את כלל הרשימה
-            displayData = filtered.length > 0 ? filtered : rawData;
+            if (filtered.length > 0) {
+                displayData = filtered;
+            } else {
+                displayData = rawData; 
+            }
         }
 
         updateLiveClockAndDate();
@@ -996,4 +919,4 @@
         startTimer();
     </script>
 <body/>
-<html/>
+<html/>    
